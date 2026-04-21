@@ -1,1 +1,54 @@
+import { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+export default function App() {
+  const [steps, setSteps] = useState(3200);
+  const [calories, setCalories] = useState(450);
+  const [workouts, setWorkouts] = useState([
+    { name: "Morning Run", duration: "30 mins" },
+    { name: "Push Ups", duration: "15 mins" }
+  ]);
+
+  function addStep() {
+    setSteps(steps + 500);
+    setCalories(calories + 50);
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-100 p-6">
+      <h1 className="text-3xl font-bold mb-6">Fitect Dashboard</h1>
+
+      <div className="grid gap-4 md:grid-cols-3">
+        <Card>
+          <CardContent className="p-4">
+            <h2 className="text-xl font-semibold">Steps</h2>
+            <p className="text-2xl mt-2">{steps}</p>
+            <Button className="mt-4" onClick={addStep}>Add Steps</Button>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="p-4">
+            <h2 className="text-xl font-semibold">Calories Burned</h2>
+            <p className="text-2xl mt-2">{calories} kcal</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="p-4">
+            <h2 className="text-xl font-semibold">Workouts</h2>
+            <ul className="mt-2 space-y-2">
+              {workouts.map((w, i) => (
+                <li key={i} className="border p-2 rounded">
+                  {w.name} - {w.duration}
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
 
